@@ -1,0 +1,167 @@
+@using KitchenInventorySystem.Models
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="row">
+    <div class="col-12">
+        <h1 class="display-4 mb-4">
+            <i class="fas fa-tachometer-alt me-3"></i>Kitchen Inventory System Dashboard
+        </h1>
+        <p class="lead">Welcome to the Kitchen Inventory Management System. Manage students, payments, and inventory efficiently.</p>
+    </div>
+</div>
+
+@if (User.Identity.IsAuthenticated)
+{
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="card bg-primary text-white h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h5 class="card-title">Students</h5>
+                            <h2 class="mb-0">--</h2>
+                            <small>Total Registered</small>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="fas fa-user-graduate fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="@Url.Action("Index", "Students")" class="text-white text-decoration-none">
+                        View All <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3">
+            <div class="card bg-success text-white h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h5 class="card-title">Payments</h5>
+                            <h2 class="mb-0">--</h2>
+                            <small>This Month</small>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="fas fa-money-bill-wave fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="@Url.Action("Index", "Payments")" class="text-white text-decoration-none">
+                        View History <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3">
+            <div class="card bg-info text-white h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h5 class="card-title">Inventory</h5>
+                            <h2 class="mb-0">--</h2>
+                            <small>Total Products</small>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="fas fa-boxes fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="@Url.Action("Index", "Inventory")" class="text-white text-decoration-none">
+                        View Stock <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3">
+            <div class="card bg-warning text-white h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h5 class="card-title">Low Stock</h5>
+                            <h2 class="mb-0">--</h2>
+                            <small>Items Below Threshold</small>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="fas fa-exclamation-triangle fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="@Url.Action("Reports", "Inventory")" class="text-white text-decoration-none">
+                        View Report <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-search me-2"></i>Quick Student Search
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form asp-controller="Students" asp-action="Index" method="get">
+                        <div class="input-group">
+                            <input type="text" class="form-control" name="searchString" placeholder="Enter admission number, name, or class..." />
+                            <button class="btn btn-primary" type="submit">
+                                <i class="fas fa-search"></i> Search
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-plus me-2"></i>Quick Actions
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="@Url.Action("Create", "Students")" class="btn btn-outline-primary">
+                            <i class="fas fa-user-plus me-2"></i>Register New Student
+                        </a>
+                        <a href="@Url.Action("Create", "Payments")" class="btn btn-outline-success">
+                            <i class="fas fa-money-bill-wave me-2"></i>Record Payment
+                        </a>
+                        <a href="@Url.Action("AddStock", "Inventory")" class="btn btn-outline-info">
+                            <i class="fas fa-box me-2"></i>Add Stock
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Please Login</h5>
+                    <p class="card-text">You need to login to access the Kitchen Inventory System.</p>
+                    <a href="@Url.Page("/Account/Login", new { area = "Identity" })" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt me-2"></i>Login
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+}
