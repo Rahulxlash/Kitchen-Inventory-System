@@ -1,0 +1,149 @@
+@model KitchenInventorySystem.Models.ViewModels.StudentRegistrationViewModel
+@{
+    ViewData["Title"] = "Register Student";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0">
+                    <i class="fas fa-user-plus me-2"></i>Register New Student
+                </h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create" method="post" enctype="multipart/form-data">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="AdmissionNumber" class="form-label">Admission Number</label>
+                            <input asp-for="AdmissionNumber" class="form-control" />
+                            <span asp-validation-for="AdmissionNumber" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label asp-for="Gender" class="form-label">Gender</label>
+                            <select asp-for="Gender" class="form-select" asp-items="@(new SelectList(ViewBag.Genders))">
+                                <option value="">Select Gender</option>
+                            </select>
+                            <span asp-validation-for="Gender" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <label asp-for="Surname" class="form-label">Surname</label>
+                            <input asp-for="Surname" class="form-control" />
+                            <span asp-validation-for="Surname" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <label asp-for="FirstName" class="form-label">First Name</label>
+                            <input asp-for="FirstName" class="form-control" />
+                            <span asp-validation-for="FirstName" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <label asp-for="LastName" class="form-label">Last Name</label>
+                            <input asp-for="LastName" class="form-control" />
+                            <span asp-validation-for="LastName" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label asp-for="DateOfBirth" class="form-label">Date of Birth</label>
+                            <input asp-for="DateOfBirth" class="form-control" type="date" value="2005-01-15" />
+                            <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label asp-for="PhotoFile" class="form-label">Student Photo</label>
+                            <input asp-for="PhotoFile" class="form-control" type="file" accept="image/*" />
+                            <span asp-validation-for="PhotoFile" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <label asp-for="ClassAdmitted" class="form-label">Class Admitted</label>
+                            <select asp-for="ClassAdmitted" class="form-select" asp-items="@(new SelectList(ViewBag.Classes))">
+                                <option value="">Select Class</option>
+                            </select>
+                            <span asp-validation-for="ClassAdmitted" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <label asp-for="TermAdmitted" class="form-label">Term Admitted</label>
+                            <select asp-for="TermAdmitted" class="form-select" asp-items="@(new SelectList(ViewBag.Terms))">
+                                <option value="">Select Term</option>
+                            </select>
+                            <span asp-validation-for="TermAdmitted" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <label asp-for="YearAdmitted" class="form-label">Year Admitted</label>
+                            <select asp-for="YearAdmitted" class="form-select" asp-items="@(new SelectList(ViewBag.Years))">
+                                <option value="">Select Year</option>
+                            </select>
+                            <span asp-validation-for="YearAdmitted" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <label asp-for="CurrentClass" class="form-label">Current Class</label>
+                            <select asp-for="CurrentClass" class="form-select" asp-items="@(new SelectList(ViewBag.Classes))">
+                                <option value="">Select Class</option>
+                            </select>
+                            <span asp-validation-for="CurrentClass" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <label asp-for="CurrentTerm" class="form-label">Current Term</label>
+                            <select asp-for="CurrentTerm" class="form-select" asp-items="@(new SelectList(ViewBag.Terms))">
+                                <option value="">Select Term</option>
+                            </select>
+                            <span asp-validation-for="CurrentTerm" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <label asp-for="CurrentYear" class="form-label">Current Year</label>
+                            <select asp-for="CurrentYear" class="form-select" asp-items="@(new SelectList(ViewBag.Years))">
+                                <option value="">Select Year</option>
+                            </select>
+                            <span asp-validation-for="CurrentYear" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label asp-for="ContactNumber1" class="form-label">Primary Contact Number</label>
+                            <input asp-for="ContactNumber1" class="form-control" />
+                            <span asp-validation-for="ContactNumber1" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label asp-for="ContactNumber2" class="form-label">Secondary Contact Number</label>
+                            <input asp-for="ContactNumber2" class="form-control" />
+                            <span asp-validation-for="ContactNumber2" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="col-12">
+                            <div class="form-check">
+                                <input asp-for="SpecialDiet" class="form-check-input" />
+                                <label asp-for="SpecialDiet" class="form-check-label">
+                                    Special Diet Requirements
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                        <a asp-action="Index" class="btn btn-secondary me-md-2">
+                            <i class="fas fa-times me-1"></i>Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-1"></i>Register Student
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
